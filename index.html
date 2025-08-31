@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎉 Happy Birthday, Noor Jahan! 🎉</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      background: linear-gradient(135deg, #ff9ecd, #ff7eb9, #ff65a3);
+      color: white;
+      text-align: center;
+      overflow-x: hidden;
+    }
+
+    h1 {
+      font-size: 3rem;
+      margin-top: 30px;
+      animation: bounce 1.5s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+
+    p {
+      font-size: 1.2rem;
+    }
+
+    .balloons {
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 2rem;
+      animation: floatUp 8s infinite;
+    }
+
+    @keyframes floatUp {
+      0% { top: 100%; opacity: 1; }
+      100% { top: -10%; opacity: 0; }
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 20px;
+      padding: 20px;
+      margin: 30px auto;
+      width: 80%;
+      max-width: 500px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.3);
+      transition: transform 0.3s;
+    }
+
+    .card:hover {
+      transform: scale(1.05) rotate(-2deg);
+    }
+
+    button {
+      background: #ff4f81;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      font-size: 1rem;
+      border-radius: 10px;
+      margin: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #ff2f61;
+      transform: scale(1.1);
+    }
+
+    .game-result {
+      font-size: 1.5rem;
+      margin-top: 15px;
+    }
+
+    .special-msg {
+      margin-top: 20px;
+      font-size: 1.3rem;
+      font-weight: bold;
+      color: #fff7cc;
+      text-shadow: 2px 2px 5px #ff2f61;
+    }
+
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 999;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🎂 Happy Birthday, Noor Jahan! 🎂</h1>
+  <p>May God give you a lot of happiness in your life! 🥳</p>
+
+  <!-- Balloons -->
+  <div class="balloons">🎈🎈🎈</div>
+
+  <!-- Card section -->
+  <div class="card">
+    <h2>🎁 Spin the Prize!</h2>
+    <button onclick="spinPrize()">🎡 Spin</button>
+    <div id="prizeResult" class="game-result"></div>
+  </div>
+
+  <div class="card">
+    <h2>😂 Funny Birthday Joke</h2>
+    <button onclick="showJoke()">Tell me!</button>
+    <div id="jokeResult" class="game-result"></div>
+  </div>
+
+  <div class="card">
+    <h2>🎮 Quick Birthday Game</h2>
+    <button onclick="playGame()">Play Now</button>
+    <div id="gameResult" class="game-result"></div>
+    <div id="bdayMessage" class="special-msg"></div>
+  </div>
+
+  <!-- Background Music -->
+  <audio id="birthdayMusic" autoplay loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    Your browser does not support audio.
+  </audio>
+
+  <!-- Confetti Canvas -->
+  <canvas id="confetti"></canvas>
+
+  <script>
+    // 🎁 Spin Prize
+    function spinPrize() {
+      const prizes = ["🍫 Chocolate Bar", "🎧 New Headphones (just kidding)", "🍕 Pizza Treat", "🎉 A Hug Coupon", "😂 Nothing! Better luck next time!"];
+      const result = prizes[Math.floor(Math.random() * prizes.length)];
+      document.getElementById('prizeResult').textContent = "You won: " + result;
+    }
+
+    // 😂 Jokes
+    function showJoke() {
+      const jokes = [
+        "Why was the birthday cake hard as a rock? Because it was marble cake!",
+        "What do you always get on your birthday? Another year older!",
+        "Why don’t candles ever get excited for birthdays? Because they just wanna burn out... 🔥"
+      ];
+      const result = jokes[Math.floor(Math.random() * jokes.length)];
+      document.getElementById('jokeResult').textContent = result;
+    }
+
+    // 🎮 Guessing Game with Birthday Message
+    function playGame() {
+      const number = Math.floor(Math.random() * 10) + 1;
+      const guess = prompt("Guess a number between 1 and 10:");
+      if (parseInt(guess) === number) {
+        document.getElementById('gameResult').textContent = "🎉 You guessed it! The number was " + number;
+      } else {
+        document.getElementById('gameResult').textContent = "😜 Nope! The number was " + number;
+      }
+
+      // Always show special birthday message
+      document.getElementById('bdayMessage').textContent = 
+        "🎂 Happiest vala bday Noor Jahan, tum hamesha khush raho, and tumhe duniya ki har chiz mile jo bhi tumhe chahiye 💖";
+    }
+
+    // 🎈 Floating Balloons
+    setInterval(() => {
+      const balloon = document.createElement('div');
+      balloon.classList.add('balloons');
+      balloon.textContent = "🎈";
+      balloon.style.left = Math.random() * 100 + "%";
+      balloon.style.fontSize = (Math.random() * 2 + 1) + "rem";
+      document.body.appendChild(balloon);
+      setTimeout(() => balloon.remove(), 8000);
+    }, 1500);
+
+    // 🎊 Confetti Effect
+    const canvas = document.getElementById('confetti');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const confettiParticles = [];
+    for (let i = 0; i < 200; i++) {
+      confettiParticles.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height - canvas.height,
+        r: Math.random() * 6 + 2,
+        d: Math.random() * 200,
+        color: `hsl(${Math.random() * 360}, 100%, 50%)`,
+        tilt: Math.random() * 10 - 10
+      });
+    }
+
+    function drawConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      confettiParticles.forEach(p => {
+        ctx.beginPath();
+        ctx.fillStyle = p.color;
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2, true);
+        ctx.fill();
+      });
+      updateConfetti();
+    }
+
+    function updateConfetti() {
+      confettiParticles.forEach(p => {
+        p.y += Math.cos(p.d) + 1 + p.r / 2;
+        p.x += Math.sin(p.d);
+        if (p.y > canvas.height) {
+          p.y = -10;
+          p.x = Math.random() * canvas.width;
+        }
+      });
+    }
+
+    setInterval(drawConfetti, 20);
+
+    // Resize fix
+    window.addEventListener('resize', () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    });
+  </script>
+</body>
+</html>
